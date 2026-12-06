@@ -1,0 +1,107 @@
+[
+  {
+    "question": "Why am I getting 504 Gateway Timeout in Nginx and how do I fix it?",
+    "expected_source": "nginx_errors.md",
+    "expected_section": "504 Gateway Timeout"
+  },
+  {
+    "question": "Why do file uploads larger than 1 MB fail in Nginx?",
+    "expected_source": "nginx_errors.md",
+    "expected_section": "413 Request Entity Too Large"
+  },
+  {
+    "question": "How do I fix SSL_ERROR_RX_RECORD_TOO_LONG in Nginx?",
+    "expected_source": "nginx_errors.md",
+    "expected_section": "SSL_ERROR_RX_RECORD_TOO_LONG"
+  },
+  {
+    "question": "What causes 502 Bad Gateway with Unix sockets?",
+    "expected_source": "nginx_errors.md",
+    "expected_section": "502 Bad Gateway"
+  },
+  {
+    "question": "What is the difference between NXDOMAIN and SERVFAIL?",
+    "expected_source": "dns_troubleshooting.md",
+    "expected_section": "Understanding DNS Status Codes"
+  },
+  {
+    "question": "How do I test DNS against Cloudflare 1.1.1.1 using dig?",
+    "expected_source": "dns_troubleshooting.md",
+    "expected_section": "Essential `dig` Commands"
+  },
+  {
+    "question": "Why do clients still connect to the old IP after DNS migration?",
+    "expected_source": "dns_troubleshooting.md",
+    "expected_section": "Stale DNS Records After IP Migration"
+  },
+  {
+    "question": "Why do VPN users get a public IP instead of our internal IP?",
+    "expected_source": "dns_troubleshooting.md",
+    "expected_section": "Split-Horizon DNS Issues"
+  },
+  {
+    "question": "What does PersistentKeepalive = 25 do in WireGuard?",
+    "expected_source": "wireguard_vpn.md",
+    "expected_section": "Handshake Never Completes (`latest handshake: (none)`)"
+  },
+  {
+    "question": "My WireGuard VPN connects and ping works, but web pages freeze when loading. Why?",
+    "expected_source": "wireguard_vpn.md",
+    "expected_section": "MTU Fragmentation (Pages Hang After Handshake)"
+  },
+  {
+    "question": "What happens if two WireGuard peers have overlapping AllowedIPs?",
+    "expected_source": "wireguard_vpn.md",
+    "expected_section": "AllowedIPs Routing Pitfalls"
+  },
+  {
+    "question": "What is ss -tulpn used for?",
+    "expected_source": "linux_networking.md",
+    "expected_section": "The `127.0.0.1` vs `0.0.0.0` Binding Trap"
+  },
+  {
+    "question": "Why does curl localhost:8000 work on the server but fail from other machines?",
+    "expected_source": "linux_networking.md",
+    "expected_section": "The `127.0.0.1` vs `0.0.0.0` Binding Trap"
+  },
+  {
+    "question": "What is the difference between ECONNREFUSED and ETIMEDOUT?",
+    "expected_source": "linux_networking.md",
+    "expected_section": "Connection Refused vs. Connection Timed Out"
+  },
+  {
+    "question": "What are the RFC 1918 private IPv4 address ranges?",
+    "expected_source": "linux_networking.md",
+    "expected_section": "RFC 1918 Private IPv4 Ranges"
+  },
+  {
+    "question": "How do I reach Ollama on the host machine from inside a Docker container?",
+    "expected_source": "docker_networking.md",
+    "expected_section": "Reaching a Service on the Host Machine (`host.docker.internal`)"
+  },
+  {
+    "question": "Why can't containers resolve each other by name on Docker's default bridge network?",
+    "expected_source": "docker_networking.md",
+    "expected_section": "Default Bridge vs. User-Defined Bridge Networks"
+  },
+  {
+    "question": "What is the difference between -p 8000:8000 and -p 127.0.0.1:8000:8000 in Docker?",
+    "expected_source": "docker_networking.md",
+    "expected_section": "Port Publishing (`-p`) Exposure Trap"
+  },
+  {
+    "question": "Why does a Kubernetes Service show Endpoints: <none> and refuse connections?",
+    "expected_source": "kubernetes_networking.md",
+    "expected_section": "Service Returns Connection Refused (`Endpoints: <none>`)"
+  },
+  {
+    "question": "What is the CoreDNS FQDN format for a Service in another namespace?",
+    "expected_source": "kubernetes_networking.md",
+    "expected_section": "CoreDNS Service Discovery"
+  },
+  {
+    "question": "How can I access an internal ClusterIP service from my laptop for debugging?",
+    "expected_source": "kubernetes_networking.md",
+    "expected_section": "Local Debugging with `kubectl port-forward`"
+  }
+]

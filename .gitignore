@@ -1,0 +1,17 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+
+# Local Qdrant vector storage (generated on ingest)
+qdrant_db/
+
+# Keep user-uploaded PDFs and TXT docs private (not pushed to GitHub)
+data/docs/*.pdf
+data/docs/*.txt
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
