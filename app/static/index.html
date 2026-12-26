@@ -307,6 +307,7 @@
         }
 
         botDiv.textContent = "";
+        textSpan.textContent = "Generating answer...";
         botDiv.appendChild(textSpan);
 
         const reader = res.body.getReader();
@@ -322,7 +323,8 @@
           const lines = buffer.split("\n");
           buffer = lines.pop();
 
-          for (const line of lines) {
+          for (const rawLine of lines) {
+            const line = rawLine.trimEnd();
             if (line.startsWith("event: ")) {
               currentEvent = line.slice(7).trim();
             } else if (line.startsWith("data: ")) {
@@ -339,16 +341,18 @@
                   tag.textContent = `${s.source} › ${s.section} (${s.score})`;
                   sourcesDiv.appendChild(tag);
                 });
+                if (sourcesDiv.children.length > 0 && !sourcesDiv.parentElement) {
+                  botDiv.appendChild(sourcesDiv);
+                }
               } else if (currentEvent === "token") {
                 fullAnswer += payload.token;
                 textSpan.innerHTML = renderMarkdown(fullAnswer);
                 messagesEl.scrollTop = messagesEl.scrollHeight;
+              } else if (currentEvent === "error") {
+                textSpan.textContent = `Error: ${payload.error}`;
               } else if (currentEvent === "done") {
-                textSpan.innerHTML = renderMarkdown(fullAnswer);
-                if (sourcesDiv.children.length > 0) {
-                  botDiv.appendChild(sourcesDiv);
-                }
                 if (fullAnswer) {
+                  textSpan.innerHTML = renderMarkdown(fullAnswer);
                   chatHistory.push({ role: "user", content: question });
                   chatHistory.push({ role: "assistant", content: fullAnswer });
                 }

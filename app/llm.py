@@ -276,7 +276,8 @@ class GeminiClient:
             headers=self._headers(),
             json=self._to_gemini_payload(messages, temperature=self.temperature),
         )
-        resp.raise_for_status()
+        if resp.status_code >= 400:
+            raise RuntimeError(f"Gemini API error ({resp.status_code}): {resp.text[:300]}")
         return self._extract_text(resp.json()) or "No response returned by Gemini."
 
     async def stream_generate(
@@ -297,7 +298,9 @@ class GeminiClient:
             headers=self._headers(),
             json=self._to_gemini_payload(messages, temperature=self.temperature),
         ) as resp:
-            resp.raise_for_status()
+            if resp.status_code >= 400:
+                body = (await resp.aread()).decode("utf-8", errors="replace")
+                raise RuntimeError(f"Gemini API error ({resp.status_code}): {body[:300]}")
             async for line in resp.aiter_lines():
                 if not line.startswith("data: "):
                     continue

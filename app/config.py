@@ -16,8 +16,8 @@ class Settings:
     docs_dir: Path = Path(os.getenv("DOCS_DIR", "data/docs"))
     qdrant_path: str = os.getenv("QDRANT_PATH", "./qdrant_db")
     # If QDRANT_URL is set, connects to Docker Qdrant or Qdrant Cloud instead of local disk
-    qdrant_url: str | None = os.getenv("QDRANT_URL") or None
-    qdrant_api_key: str | None = os.getenv("QDRANT_API_KEY") or None
+    qdrant_url: str | None = (os.getenv("QDRANT_URL") or "").strip() or None
+    qdrant_api_key: str | None = (os.getenv("QDRANT_API_KEY") or "").strip() or None
     collection_name: str = os.getenv("COLLECTION_NAME", "netdocs_hybrid")
 
     dense_model: str = os.getenv("DENSE_MODEL", "BAAI/bge-small-en-v1.5")
@@ -27,7 +27,7 @@ class Settings:
 
     llm_provider: str = os.getenv("LLM_PROVIDER", "ollama").strip().lower()
     ollama_url: str = os.getenv("OLLAMA_URL", "http://localhost:11434")
-    gemini_api_key: str | None = os.getenv("GEMINI_API_KEY") or None
+    gemini_api_key: str | None = (os.getenv("GEMINI_API_KEY") or "").strip() or None
     llm_model: str = os.getenv("LLM_MODEL") or _default_llm_model(
         os.getenv("LLM_PROVIDER", "ollama").strip().lower()
     )

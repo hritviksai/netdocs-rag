@@ -130,7 +130,10 @@ class RAGService:
         sources_payload = [s.model_dump() for s in _to_source_chunks(hits)]
         yield f"event: sources\ndata: {json.dumps(sources_payload)}\n\n"
 
-        async for token in self.llm.stream_generate(question, hits, history=history):
-            yield f"event: token\ndata: {json.dumps({'token': token})}\n\n"
+        try:
+            async for token in self.llm.stream_generate(question, hits, history=history):
+                yield f"event: token\ndata: {json.dumps({'token': token})}\n\n"
+        except Exception as exc:
+            yield f"event: error\ndata: {json.dumps({'error': str(exc)})}\n\n"
 
         yield "event: done\ndata: {}\n\n"
