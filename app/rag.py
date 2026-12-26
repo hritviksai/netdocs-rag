@@ -9,7 +9,7 @@ from qdrant_client import models
 from app.chunker import load_documents_dir
 from app.config import Settings
 from app.embeddings import HybridEmbedder
-from app.llm import OllamaClient
+from app.llm import LLMClientProtocol
 from app.schemas import ChatMessage, QueryResponse, SourceChunk
 from app.vector_store import QdrantHybridStore, SearchMode
 
@@ -34,7 +34,7 @@ class RAGService:
         settings: Settings,
         embedder: HybridEmbedder,
         store: QdrantHybridStore,
-        llm: OllamaClient,
+        llm: LLMClientProtocol,
     ) -> None:
         self.settings = settings
         self.embedder = embedder

@@ -60,3 +60,11 @@ pytest -v
   uvicorn app.main:app --reload
   ```
 
+## Cloud Deployment (Render Free + Qdrant Cloud + Gemini)
+Set these environment variables on Render (using the `Dockerfile` runtime):
+- `LLM_PROVIDER=gemini`
+- `GEMINI_API_KEY=<your-google-ai-studio-key>`
+- `QDRANT_URL=<your-qdrant-cloud-cluster-url>`
+- `QDRANT_API_KEY=<your-qdrant-cloud-api-key>`
+
+

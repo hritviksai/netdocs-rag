@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from app.chunker import SUPPORTED_EXTENSIONS
 from app.config import settings
 from app.embeddings import HybridEmbedder
-from app.llm import OllamaClient
+from app.llm import create_llm_client
 from app.rag import RAGService
 from app.schemas import (
     HealthResponse,
@@ -32,12 +32,9 @@ async def lifespan(app: FastAPI):
         rrf_k=settings.rrf_k,
         qdrant_path=settings.qdrant_path,
         qdrant_url=settings.qdrant_url,
+        qdrant_api_key=settings.qdrant_api_key,
     )
-    llm = OllamaClient(
-        base_url=settings.ollama_url,
-        model=settings.llm_model,
-        temperature=settings.temperature,
-    )
+    llm = create_llm_client(settings)
     rag = RAGService(settings=settings, embedder=embedder, store=store, llm=llm)
 
     # Auto-index docs on first boot if the collection is empty

@@ -21,13 +21,16 @@ class QdrantHybridStore:
         rrf_k: int = 60,
         qdrant_path: str = "./qdrant_db",
         qdrant_url: str | None = None,
+        qdrant_api_key: str | None = None,
     ) -> None:
         self.collection_name = collection_name
         self.dense_dim = dense_dim
         self.rrf_k = rrf_k
-        # Seamless switch between local disk mode and remote/Docker Qdrant server
+        # Seamless switch between local disk mode and Docker/Qdrant Cloud server
         self.client = (
-            QdrantClient(url=qdrant_url) if qdrant_url else QdrantClient(path=qdrant_path)
+            QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
+            if qdrant_url
+            else QdrantClient(path=qdrant_path)
         )
 
     def recreate_collection(self) -> None:

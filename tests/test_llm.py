@@ -3,7 +3,14 @@
 import asyncio
 from types import SimpleNamespace
 
-from app.llm import MAX_HISTORY_MESSAGES, OllamaClient, build_messages
+from app.config import Settings
+from app.llm import (
+    MAX_HISTORY_MESSAGES,
+    GeminiClient,
+    OllamaClient,
+    build_messages,
+    create_llm_client,
+)
 from app.schemas import ChatMessage
 
 
@@ -40,3 +47,26 @@ def test_rewrite_question_skips_llm_when_history_empty() -> None:
             await client.close()
 
     asyncio.run(_run())
+
+
+def test_gemini_payload_and_extract_text() -> None:
+    msgs = build_messages("What is 502?", [_fake_hit()], history=[ChatMessage(role="user", content="Hi"), ChatMessage(role="assistant", content="Hello")])
+    payload = GeminiClient._to_gemini_payload(msgs, temperature=0.1)
+
+    assert "systemInstruction" in payload
+    assert [c["role"] for c in payload["contents"]] == ["user", "model", "user"]
+    assert payload["generationConfig"]["temperature"] == 0.1
+
+    fake_resp = {"candidates": [{"content": {"parts": [{"text": "502 means bad gateway."}]}}]}
+    assert GeminiClient._extract_text(fake_resp) == "502 means bad gateway."
+
+
+def test_create_llm_client_selects_provider() -> None:
+    ollama_client = create_llm_client(Settings(llm_provider="ollama"))
+    assert isinstance(ollama_client, OllamaClient)
+
+    gemini_client = create_llm_client(Settings(llm_provider="gemini", gemini_api_key="test-key"))
+    assert isinstance(gemini_client, GeminiClient)
+
+    asyncio.run(ollama_client.close())
+    asyncio.run(gemini_client.close())
