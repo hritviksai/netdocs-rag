@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def _default_llm_model(provider: str) -> str:
-    return "gemini-2.5-flash" if provider == "gemini" else "llama3.2"
+    return "gemini-3.5-flash-lite" if provider == "gemini" else "llama3.2"
 
 
 @dataclass(frozen=True)
